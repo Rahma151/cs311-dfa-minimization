@@ -1,0 +1,37 @@
+$ python minimize.py
+Original: 4 state(s), start=0, finals=[1, 3]
+  0: {'a': 3, 'b': 2}
+  1: {'a': 3, 'b': 2}
+  2: {'a': 1, 'b': 0}
+  3: {'a': 1, 'b': 0}
+First pass (reverse language): 3 state(s), start=0, finals=[1]
+  0: {'a': 1, 'b': 2}
+  1: {'a': 1, 'b': 1}
+  2: {'a': 2, 'b': 2}
+First-pass subsets: [[1, 3], [0, 1, 2, 3], []]
+Second pass (original language): 2 state(s), start=0, finals=[1]
+  0: {'a': 1, 'b': 0}
+  1: {'a': 1, 'b': 0}
+Second-pass subsets: [[1], [0, 1]]
+Equivalent: True
+'': REJECT
+'a': ACCEPT
+'b': REJECT
+'ba': ACCEPT
+'ab': REJECT
+'baa': ACCEPT
+'aab': REJECT
+$ python -m unittest -v
+test_all_511_words_against_spec (test_minimize.Tests.test_all_511_words_against_spec) ... ok
+test_empty_language (test_minimize.Tests.test_empty_language) ... ok
+test_epsilon_can_distinguish (test_minimize.Tests.test_epsilon_can_distinguish) ... ok
+test_exact_equivalence (test_minimize.Tests.test_exact_equivalence) ... ok
+test_four_to_two (test_minimize.Tests.test_four_to_two) ... ok
+test_removes_unreachable (test_minimize.Tests.test_removes_unreachable) ... ok
+test_reversal_changes_ending_to_beginning (test_minimize.Tests.test_reversal_changes_ending_to_beginning) ... ok
+test_shortest_nonempty_counterexample (test_minimize.Tests.test_shortest_nonempty_counterexample) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.011s
+
+OK
